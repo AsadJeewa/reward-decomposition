@@ -125,15 +125,15 @@ def main(run_pattern: str):
     num_eval_weights = 1000
     num_eval_episodes = 100    
     num_envs = num_eval_episodes
-    if "deep-sea-treasure" in run_pattern or "DST" in run_pattern:
+    if "deep-sea-treasure" in run_pattern.lower() or "dst" in run_pattern.lower():
         env_id = "deep-sea-treasure-v0"
         ref_point = np.array([0.0, -50.0])
         reward_size = 2
-    elif "minecart" in run_pattern:
+    elif "minecart" in run_pattern.lower():
         env_id = "minecart-v0"
         ref_point = np.array([-1, -1, -200.0])
         reward_size = 3
-    elif "reacher" in run_pattern:
+    elif "reacher" in run_pattern.lower():
         env_id = "mo-reacher-v4"
         ref_point = np.array([-50, -50, -50, -50])
         reward_size = 4
