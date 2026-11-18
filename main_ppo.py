@@ -212,6 +212,8 @@ def run_ppo(
         ref_point = np.array([0.0, -50.0])
     elif env_id == "minecart-v0":
         ref_point = np.array([-1, -1, -200.0])
+    elif env_id == "fruit-tree-v0":
+        ref_point = np.zeros(6)
     elif "mo-reacher" in env_id:
         ref_point = np.array([-100, -100, -100, -100])
     else:
