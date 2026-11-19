@@ -1,0 +1,57 @@
+# D3PO on Fruit Tree (default depth 6, 6 objectives): grid over the main settings, trained long enough to judge.
+# 3 x 2 x 2 x 2 = 24 runs (one seed), 5M steps each. Every level of every parameter appears in several runs,
+# so the effect of each parameter can be read by averaging over the others.
+program: sweep_ftn.py
+
+method: grid
+
+metric:
+  name: eval/hypervolume
+  goal: maximize
+
+parameters:
+  env_id:
+    value: fruit-tree-v0
+
+  env_is_discrete:
+    value: true
+
+  total_timesteps:
+    value: 5000000
+
+  num_envs:
+    value: 4
+
+  gamma:
+    value: 0.99
+
+  # exploration and D3PO's own mechanism against collapse onto few solutions
+  entropy_loss_coefficient:
+    values: [0.001, 0.01, 0.05]
+
+  diversity_scale:
+    values: [1, 5]
+
+  # PPO optimisation
+  learning_rate:
+    values: [0.0001, 0.0003]
+
+  update_epochs:
+    values: [4, 10]
+
+  # fixed (as in the current Fruit Tree run)
+  # 4 envs -> batch size 512
+  num_rollout_steps:
+    value: 128
+
+  normalize_advantages:
+    value: false
+
+  normalize_rewards:
+    value: false
+
+  normalize_observations:
+    value: false
+
+  seed:
+    value: 1

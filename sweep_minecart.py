@@ -6,6 +6,7 @@ from main_ppo import run_ppo
 def train():
     with wandb.init():
         config = wandb.config
+        print(f"Training with config: {config}")
 
         run_ppo(
             env_id=config.env_id,

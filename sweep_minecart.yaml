@@ -1,32 +1,42 @@
-program: sweep_minecart.py
-
+program: main_ppo.py
 method: grid
 
 metric:
-  name: eval/hypervolume
+  name: eval/hypervolume    
   goal: maximize
 
 parameters:
   env_id:
     value: minecart-v0
-
   env_is_discrete:
     value: true
-
   total_timesteps:
-    value: 5000000
-
-  learning_rate:
-    values: [0.0001]
-
+    value: 5000000      
+  num_envs:
+    value: 4
   num_rollout_steps:
-    values: [128, 2048]
-
+    value: 128
+  gamma:
+    value: 0.98
+  learning_rate:
+    value: 0.0001
   entropy_loss_coefficient:
-    values: [0, 0.05]
-
+    value: 0.05
+  normalize_rewards:
+    value: false
+  normalize_advantages:
+    value: false
+  eval_updates_freq:
+    value: 50             # evaluate about every 25k steps, so runs are much cheaper
+  use_wandb:
+    value: true
+  num_minibatches:
+    values: [32]
+  update_epochs:
+    values: [4]
+  entropy_anneal:
+    values: [true, false]  # whether to anneal the entropy loss coefficient over time (see the note below)
+  entropy_loss_coefficient:
+    values: [0.05, 0.01]   # the initial value of the entropy loss coefficient (if annealing is enabled, it will be linearly decayed to 0 over the course of training)
   seed:
     values: [1, 2]
-
-  gamma:
-    value: 0.995
