@@ -133,6 +133,10 @@ def main(run_pattern: str):
         env_id = "minecart-v0"
         ref_point = np.array([-1, -1, -200.0])
         reward_size = 3
+    elif "fruit-tree" in run_pattern.lower() or "ftn" in run_pattern.lower():
+        env_id = "fruit-tree-v0"
+        reward_size = 6
+        ref_point = np.zeros(reward_size)
     elif "reacher" in run_pattern.lower():
         env_id = "mo-reacher-v4"
         ref_point = np.array([-50, -50, -50, -50])
