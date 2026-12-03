@@ -25,6 +25,13 @@ import matplotlib.pyplot as plt
 from gymnasium.wrappers.vector import NormalizeObservation
 
 
+REFERENCE_POINTS = {
+    "deep-sea-treasure-v0": [0.0, -50.0],
+    "minecart-v0": [-1.0, -1.0, -200.0],
+    "fruit-tree-v0": np.zeros(6), 
+    "mo-reacher-v4": [-50.0, -50.0, -50.0, -50.0]
+}
+
 # Pareto front calculation (robust and correct for maximization)
 def pareto_front(points: np.ndarray) -> np.ndarray:
     n_points = points.shape[0]
@@ -127,23 +134,20 @@ def main(run_pattern: str):
     num_envs = num_eval_episodes
     if "deep-sea-treasure" in run_pattern.lower() or "dst" in run_pattern.lower():
         env_id = "deep-sea-treasure-v0"
-        ref_point = np.array([0.0, -50.0])
         reward_size = 2
     elif "minecart" in run_pattern.lower():
         env_id = "minecart-v0"
-        ref_point = np.array([-1, -1, -200.0])
         reward_size = 3
     elif "fruit-tree" in run_pattern.lower() or "ftn" in run_pattern.lower():
         env_id = "fruit-tree-v0"
         reward_size = 6
-        ref_point = np.zeros(reward_size)
     elif "reacher" in run_pattern.lower():
         env_id = "mo-reacher-v4"
-        ref_point = np.array([-50, -50, -50, -50])
         reward_size = 4
     else:
-        print("Please specify a reference point for the environment")
+        print("No ref point. Please use an existing environment")
         exit()
+    ref_point = REFERENCE_POINTS.get(env_id)
 
     labels = [str(i) for i in range(reward_size)]  # Adjust based on the environment
 
